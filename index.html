@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PA Business Entity Formation | Your Law Firm</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a2744;--navy-light:#2a3d5e;--gold:#c9a84c;--gold-light:#e4cc82;
+  --white:#ffffff;--off-white:#f8f7f4;--gray:#6b7280;--gray-light:#e5e7eb;
+  --red:#dc2626;--green:#16a34a;
+  --font:'Georgia','Times New Roman',serif;
+  --font-sans:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:#1f2937;line-height:1.6;background:var(--off-white)}
+
+/* NAV */
+nav{background:var(--navy);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo{font-family:var(--font);color:var(--gold);font-size:1.4rem;font-weight:700;letter-spacing:.5px}
+.logo span{color:var(--white);font-weight:400}
+nav a{color:var(--white);text-decoration:none;font-size:.9rem;margin-left:1.5rem;opacity:.85;transition:opacity .2s}
+nav a:hover{opacity:1;color:var(--gold)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:var(--white);text-align:center;padding:5rem 2rem 4rem}
+.hero h1{font-family:var(--font);font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem;line-height:1.2}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{font-size:1.15rem;max-width:640px;margin:0 auto 2rem;opacity:.9}
+.hero-cta{display:inline-block;background:var(--gold);color:var(--navy);padding:.9rem 2.5rem;border-radius:4px;font-weight:700;text-decoration:none;font-size:1.05rem;transition:all .2s}
+.hero-cta:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(201,168,76,.4)}
+
+/* SECTIONS */
+section{max-width:800px;margin:0 auto;padding:3rem 1.5rem}
+.section-title{font-family:var(--font);font-size:1.8rem;color:var(--navy);text-align:center;margin-bottom:.5rem}
+.section-subtitle{text-align:center;color:var(--gray);margin-bottom:2.5rem;font-size:1rem}
+
+/* QUIZ */
+#quiz-section{max-width:700px}
+.quiz-container{background:var(--white);border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,.08);padding:2.5rem 2rem;position:relative;min-height:340px}
+.progress-bar{height:6px;background:var(--gray-light);border-radius:3px;margin-bottom:2rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:3px;transition:width .4s ease}
+.step-counter{text-align:center;font-size:.85rem;color:var(--gray);margin-bottom:1.5rem}
+
+.question{display:none;animation:fadeIn .35s ease}
+.question.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.question h3{font-family:var(--font);font-size:1.3rem;color:var(--navy);margin-bottom:.5rem}
+.question p.hint{font-size:.88rem;color:var(--gray);margin-bottom:1.5rem}
+
+.options{display:flex;flex-direction:column;gap:.75rem}
+.option-btn{background:var(--white);border:2px solid var(--gray-light);border-radius:6px;padding:1rem 1.2rem;text-align:left;cursor:pointer;font-size:1rem;font-family:var(--font-sans);transition:all .2s;display:flex;align-items:center;gap:.75rem}
+.option-btn:hover{border-color:var(--gold);background:#fffdf5}
+.option-btn.selected{border-color:var(--gold);background:#fffdf5;box-shadow:0 0 0 1px var(--gold)}
+.option-btn .icon{width:20px;height:20px;border:2px solid var(--gray-light);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.option-btn.selected .icon{border-color:var(--gold);background:var(--gold)}
+.option-btn.selected .icon::after{content:'';width:8px;height:8px;background:var(--white);border-radius:50%}
+
+.quiz-nav{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+.btn{padding:.7rem 1.8rem;border-radius:4px;border:none;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.btn-back{background:transparent;color:var(--gray);border:1px solid var(--gray-light)}
+.btn-back:hover{background:var(--gray-light)}
+.btn-next{background:var(--gold);color:var(--navy)}
+.btn-next:hover{background:var(--gold-light)}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+
+/* RESULT */
+#result-section{display:none}
+.result-card{background:var(--white);border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,.08);padding:2.5rem 2rem;text-align:center}
+.result-card .badge{display:inline-block;background:var(--navy);color:var(--gold);padding:.4rem 1.2rem;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:1rem;letter-spacing:.5px}
+.result-card h2{font-family:var(--font);font-size:1.8rem;color:var(--navy);margin-bottom:.75rem}
+.result-card .entity-desc{color:var(--gray);margin-bottom:1.5rem;max-width:560px;margin-left:auto;margin-right:auto}
+.result-features{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;text-align:left;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.result-features .feat{display:flex;align-items:start;gap:.5rem;font-size:.9rem;color:#374151}
+.result-features .feat::before{content:"\2713";color:var(--green);font-weight:700;flex-shrink:0}
+.btn-proceed{background:var(--gold);color:var(--navy);padding:.9rem 2.5rem;border:none;border-radius:4px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.btn-proceed:hover{background:var(--gold-light)}
+.btn-retake{background:transparent;border:1px solid var(--gray-light);color:var(--gray);padding:.6rem 1.5rem;border-radius:4px;font-size:.9rem;cursor:pointer;margin-top:1rem;font-family:var(--font-sans)}
+.btn-retake:hover{background:var(--gray-light)}
+
+/* INTAKE FORM */
+#intake-section{display:none;max-width:760px}
+.form-card{background:var(--white);border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,.08);padding:2.5rem 2rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;font-weight:600;color:var(--navy);margin-bottom:.35rem;font-size:.95rem}
+.form-group label .req{color:var(--red);margin-left:2px}
+.form-group small{display:block;color:var(--gray);font-size:.82rem;margin-bottom:.35rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+input,select,textarea{width:100%;padding:.7rem .9rem;border:1.5px solid var(--gray-light);border-radius:4px;font-size:.95rem;font-family:var(--font-sans);transition:border-color .2s;background:var(--white)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+textarea{resize:vertical;min-height:80px}
+.error-msg{color:var(--red);font-size:.82rem;margin-top:.25rem;display:none}
+input.invalid,select.invalid,textarea.invalid{border-color:var(--red)}
+input.invalid~.error-msg,select.invalid~.error-msg,textarea.invalid~.error-msg{display:block}
+
+fieldset{border:1.5px solid var(--gray-light);border-radius:6px;padding:1.5rem;margin-bottom:1.5rem}
+fieldset legend{font-family:var(--font);font-size:1.1rem;color:var(--navy);font-weight:700;padding:0 .5rem}
+
+.owner-entry{border-bottom:1px dashed var(--gray-light);padding-bottom:1rem;margin-bottom:1rem}
+.owner-entry:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.btn-add-owner{background:transparent;border:1px dashed var(--gold);color:var(--gold);padding:.5rem 1rem;border-radius:4px;cursor:pointer;font-size:.88rem;font-weight:600;transition:all .2s}
+.btn-add-owner:hover{background:#fffdf5}
+
+.form-actions{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--gray-light)}
+.btn-submit{background:var(--navy);color:var(--white);padding:.85rem 2.5rem;border:none;border-radius:4px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
+.btn-submit:hover{background:var(--navy-light)}
+
+/* CONFIRMATION */
+#confirm-section{display:none;max-width:700px}
+.confirm-card{background:var(--white);border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,.08);padding:2.5rem 2rem;text-align:center}
+.confirm-card .check-icon{width:64px;height:64px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;color:var(--white);font-size:2rem}
+.confirm-card h2{font-family:var(--font);color:var(--navy);margin-bottom:.5rem}
+.confirm-card p{color:var(--gray);margin-bottom:2rem}
+.summary-table{text-align:left;width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+.summary-table th{background:var(--navy);color:var(--white);padding:.6rem .8rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px}
+.summary-table td{padding:.6rem .8rem;border-bottom:1px solid var(--gray-light);font-size:.9rem;vertical-align:top}
+.summary-table tr:last-child td{border-bottom:none}
+.summary-table .label{font-weight:600;color:var(--navy);width:35%}
+
+/* FOOTER */
+footer{background:var(--navy);color:var(--white);text-align:center;padding:2.5rem 2rem;margin-top:3rem}
+footer .disclaimer{font-size:.82rem;opacity:.7;max-width:640px;margin:0 auto 1rem;line-height:1.5}
+footer .firm-info{font-size:.88rem;opacity:.5}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .hero{padding:3rem 1.5rem 2.5rem}
+  .quiz-container{padding:1.5rem 1.2rem}
+  .form-row{grid-template-columns:1fr}
+  .result-features{grid-template-columns:1fr}
+  nav{flex-direction:column;gap:.5rem}
+  nav a{margin-left:0;margin-right:1rem}
+  .form-card{padding:1.5rem 1.2rem}
+  .form-actions{flex-direction:column;gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sterling & Associates <span>| Attorneys at Law</span></div>
+  <div>
+    <a href="#quiz-section">Entity Quiz</a>
+    <a href="#intake-section">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Find the <em>Right Business Entity</em> for Your Pennsylvania Business</h1>
+  <p>Answer a few quick questions and our attorneys will help you form the right legal structure — protecting your assets and setting your business up for success.</p>
+  <a href="#quiz-section" class="hero-cta">Take the Free Quiz</a>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <h2 class="section-title">Business Entity Quiz</h2>
+  <p class="section-subtitle">Answer 7 quick questions to find your ideal entity type.</p>
+
+  <div class="quiz-container">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:14%"></div></div>
+    <div class="step-counter" id="stepCounter">Question 1 of 7</div>
+
+    <!-- Q1: Number of owners -->
+    <div class="question active" data-q="0">
+      <h3>How many people will own the business?</h3>
+      <p class="hint">Include yourself and any business partners or co-founders.</p>
+      <div class="options">
+        <button class="option-btn" data-value="one"><span class="icon"></span>Just me (sole owner)</button>
+        <button class="option-btn" data-value="few"><span class="icon"></span>2-5 owners / partners</button>
+        <button class="option-btn" data-value="many"><span class="icon"></span>6 or more owners / investors</button>
+      </div>
+    </div>
+
+    <!-- Q2: Liability protection -->
+    <div class="question" data-q="1">
+      <h3>How important is personal liability protection?</h3>
+      <p class="hint">Liability protection separates your personal assets (home, savings) from business debts and lawsuits.</p>
+      <div class="options">
+        <button class="option-btn" data-value="essential"><span class="icon"></span>Essential — I want maximum protection</button>
+        <button class="option-btn" data-value="nice"><span class="icon"></span>Nice to have, but not my top priority</button>
+        <button class="option-btn" data-value="minimal"><span class="icon"></span>Not concerned — low risk business</button>
+      </div>
+    </div>
+
+    <!-- Q3: Tax preference -->
+    <div class="question" data-q="2">
+      <h3>How would you prefer to handle taxes?</h3>
+      <p class="hint">Pass-through means profits flow to your personal return. Corporate taxation means the business files its own return.</p>
+      <div class="options">
+        <button class="option-btn" data-value="passthrough"><span class="icon"></span>Pass-through (profits taxed on personal return)</button>
+        <button class="option-btn" data-value="corporate"><span class="icon"></span>Corporate taxation (business pays its own taxes)</button>
+        <button class="option-btn" data-value="unsure"><span class="icon"></span>Not sure — I need guidance</button>
+      </div>
+    </div>
+
+    <!-- Q4: Outside investment -->
+    <div class="question" data-q="3">
+      <h3>Do you plan to raise outside investment?</h3>
+      <p class="hint">Venture capital, angel investors, or going public someday.</p>
+      <div class="options">
+        <button class="option-btn" data-value="yes"><span class="icon"></span>Yes — I plan to seek investors</button>
+        <button class="option-btn" data-value="maybe"><span class="icon"></span>Maybe in the future</button>
+        <button class="option-btn" data-value="no"><span class="icon"></span>No — I want to self-fund or use loans</button>
+      </div>
+    </div>
+
+    <!-- Q5: Professional license -->
+    <div class="question" data-q="4">
+      <h3>Does your business require a professional license?</h3>
+      <p class="hint">Examples: medical, legal, accounting, engineering, architecture, or other state-licensed professions in PA.</p>
+      <div class="options">
+        <button class="option-btn" data-value="yes"><span class="icon"></span>Yes — it's a licensed profession</button>
+        <button class="option-btn" data-value="no"><span class="icon"></span>No — no professional license needed</button>
+      </div>
+    </div>
+
+    <!-- Q6: Management structure -->
+    <div class="question" data-q="5">
+      <h3>What management structure do you prefer?</h3>
+      <p class="hint">Flexible means fewer rules and formalities. Formal means a board, officers, bylaws, and regular meetings.</p>
+      <div class="options">
+        <button class="option-btn" data-value="flexible"><span class="icon"></span>Flexible — minimal paperwork and formalities</button>
+        <button class="option-btn" data-value="formal"><span class="icon"></span>Formal — structured governance with clear roles</button>
+        <button class="option-btn" data-value="either"><span class="icon"></span>Either is fine</button>
+      </div>
+    </div>
+
+    <!-- Q7: Nonprofit -->
+    <div class="question" data-q="6">
+      <h3>Is this a for-profit or nonprofit venture?</h3>
+      <p class="hint">Nonprofits are organized for charitable, educational, religious, or public benefit purposes.</p>
+      <div class="options">
+        <button class="option-btn" data-value="profit"><span class="icon"></span>For-profit business</button>
+        <button class="option-btn" data-value="nonprofit"><span class="icon"></span>Nonprofit organization</button>
+      </div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn btn-back" id="btnBack" style="visibility:hidden" onclick="quizBack()">Back</button>
+      <button class="btn btn-next" id="btnNext" disabled onclick="quizNext()">Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result-section">
+  <div class="result-card">
+    <div class="badge">RECOMMENDED ENTITY</div>
+    <h2 id="resultName"></h2>
+    <p class="entity-desc" id="resultDesc"></p>
+    <div class="result-features" id="resultFeatures"></div>
+    <button class="btn-proceed" onclick="showIntake()">Proceed to Filing Information</button>
+    <br>
+    <button class="btn-retake" onclick="retakeQuiz()">Retake Quiz</button>
+  </div>
+</section>
+
+<!-- INTAKE FORM -->
+<section id="intake-section">
+  <h2 class="section-title">Entity Formation Intake</h2>
+  <p class="section-subtitle">Provide the information below so we can prepare your PA filing documents.</p>
+
+  <form class="form-card" id="intakeForm" novalidate>
+
+    <fieldset>
+      <legend>Entity Information</legend>
+
+      <div class="form-group">
+        <label>Recommended Entity Type</label>
+        <input type="text" id="entityType" readonly style="background:#f3f4f6;font-weight:600">
+      </div>
+
+      <div class="form-group">
+        <label>Proposed Business Name <span class="req">*</span></label>
+        <small>We will perform a name availability search with the PA Department of State.</small>
+        <input type="text" name="businessName" required placeholder="e.g., Keystone Consulting Group LLC">
+        <div class="error-msg">Please enter a proposed business name.</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Alternate Name #1</label>
+          <input type="text" name="altName1" placeholder="Second choice if primary is taken">
+        </div>
+        <div class="form-group">
+          <label>Alternate Name #2</label>
+          <input type="text" name="altName2" placeholder="Third choice">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Business Purpose <span class="req">*</span></label>
+        <small>Brief description of the business activities.</small>
+        <textarea name="purpose" required placeholder="e.g., Providing management consulting services to small and mid-sized businesses in Pennsylvania."></textarea>
+        <div class="error-msg">Please describe the business purpose.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Principal Office Address</legend>
+      <div class="form-group">
+        <label>Street Address <span class="req">*</span></label>
+        <input type="text" name="officeStreet" required placeholder="123 Main Street, Suite 200">
+        <div class="error-msg">Please enter the street address.</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City <span class="req">*</span></label>
+          <input type="text" name="officeCity" required placeholder="Philadelphia">
+          <div class="error-msg">Required.</div>
+        </div>
+        <div class="form-row" style="grid-template-columns:1fr 1fr">
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" name="officeState" value="PA" readonly style="background:#f3f4f6">
+          </div>
+          <div class="form-group">
+            <label>ZIP <span class="req">*</span></label>
+            <input type="text" name="officeZip" required placeholder="19103" maxlength="10">
+            <div class="error-msg">Required.</div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Registered Agent</legend>
+      <small style="display:block;margin-bottom:1rem;color:var(--gray)">PA requires a registered agent with a physical address in Pennsylvania to receive legal documents on behalf of the entity.</small>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="firmAsAgent" style="width:auto;margin-right:.5rem" checked>
+          Use Sterling & Associates as Registered Agent (recommended)
+        </label>
+      </div>
+
+      <div id="customAgentFields" style="display:none">
+        <div class="form-group">
+          <label>Registered Agent Name</label>
+          <input type="text" name="agentName" placeholder="Full legal name of agent">
+        </div>
+        <div class="form-group">
+          <label>Registered Agent Address</label>
+          <input type="text" name="agentAddress" placeholder="Must be a PA physical address (no PO Boxes)">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Owners / Members / Officers</legend>
+      <small style="display:block;margin-bottom:1rem;color:var(--gray)">List each owner, member, or officer. We'll determine the exact title based on entity type.</small>
+
+      <div id="ownersList">
+        <div class="owner-entry">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" name="ownerName_0" required placeholder="Jane M. Smith">
+              <div class="error-msg">Required.</div>
+            </div>
+            <div class="form-group">
+              <label>Title / Role</label>
+              <input type="text" name="ownerTitle_0" placeholder="e.g., Managing Member, President">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" name="ownerAddress_0" placeholder="Street, City, State ZIP">
+            </div>
+            <div class="form-group">
+              <label>Ownership %</label>
+              <input type="text" name="ownerPercent_0" placeholder="e.g., 50%">
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn-add-owner" onclick="addOwner()">+ Add Another Owner</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your Contact Information</legend>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="contactName" required placeholder="Your full name">
+          <div class="error-msg">Required.</div>
+        </div>
+        <div class="form-group">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" name="contactPhone" required placeholder="(555) 123-4567">
+          <div class="error-msg">Required.</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" name="contactEmail" required placeholder="you@example.com">
+          <div class="error-msg">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label>Preferred Contact Method</label>
+          <select name="contactMethod">
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+            <option value="either">No preference</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea name="notes" placeholder="Any other information that may be helpful (e.g., desired formation date, special requests)."></textarea>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-back" onclick="backToResult()">Back to Results</button>
+      <button type="submit" class="btn-submit">Submit Intake Form</button>
+    </div>
+  </form>
+</section>
+
+<!-- CONFIRMATION -->
+<section id="confirm-section">
+  <div class="confirm-card">
+    <div class="check-icon">&#10003;</div>
+    <h2>Thank You!</h2>
+    <p>We've received your entity formation intake. An attorney will review your information and reach out within 1-2 business days to discuss next steps.</p>
+    <table class="summary-table" id="summaryTable">
+      <thead><tr><th colspan="2">Submission Summary</th></tr></thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--gray);margin-top:1rem">A copy of this information has been recorded for our files.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="disclaimer"><strong>Disclaimer:</strong> Completing this quiz and intake form does not create an attorney-client relationship. The information provided is for informational purposes only and does not constitute legal advice. An attorney-client relationship is established only through a signed engagement letter. Your information will be kept confidential.</p>
+  <p class="firm-info">Sterling & Associates | 1500 Market Street, Suite 1200, Philadelphia, PA 19102 | (215) 555-0100</p>
+</footer>
+
+<script>
+// ---- QUIZ ENGINE ----
+const questions = document.querySelectorAll('.question');
+const totalQ = questions.length;
+let currentQ = 0;
+const answers = new Array(totalQ).fill(null);
+
+// Option click handlers
+document.querySelectorAll('.options').forEach(group => {
+  group.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const qi = parseInt(btn.closest('.question').dataset.q);
+      answers[qi] = btn.dataset.value;
+      document.getElementById('btnNext').disabled = false;
+    });
+  });
+});
+
+function updateUI() {
+  questions.forEach((q, i) => q.classList.toggle('active', i === currentQ));
+  document.getElementById('progressFill').style.width = ((currentQ + 1) / totalQ * 100) + '%';
+  document.getElementById('stepCounter').textContent = `Question ${currentQ + 1} of ${totalQ}`;
+  document.getElementById('btnBack').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  document.getElementById('btnNext').textContent = currentQ === totalQ - 1 ? 'See Results' : 'Next';
+  document.getElementById('btnNext').disabled = answers[currentQ] === null;
+}
+
+function quizNext() {
+  if (answers[currentQ] === null) return;
+  if (currentQ === totalQ - 1) {
+    showResult();
+    return;
+  }
+  currentQ++;
+  updateUI();
+}
+
+function quizBack() {
+  if (currentQ > 0) { currentQ--; updateUI(); }
+}
+
+// ---- ENTITY RECOMMENDATION ENGINE ----
+const entities = {
+  sole_prop: {
+    name: 'Sole Proprietorship',
+    desc: 'The simplest business structure — you and your business are legally the same. Easy to set up, but no personal liability protection.',
+    features: ['Simplest to form', 'No separate tax return', 'Full control', 'Lowest cost to maintain', 'No liability shield', 'PA fictitious name filing']
+  },
+  general_partnership: {
+    name: 'General Partnership',
+    desc: 'A simple multi-owner structure where all partners share management and liability. Good for low-risk collaborations.',
+    features: ['Easy to form', 'Pass-through taxation', 'Shared management', 'No filing fees', 'No liability protection', 'Partnership agreement recommended']
+  },
+  lp: {
+    name: 'Limited Partnership (LP)',
+    desc: 'Has general partners (who manage and bear liability) and limited partners (passive investors with liability protection). Common for investment ventures.',
+    features: ['Limited partner protection', 'Pass-through taxation', 'Good for investors', 'PA Certificate of LP required', 'General partner has full liability', 'Flexible profit sharing']
+  },
+  llc: {
+    name: 'Limited Liability Company (LLC)',
+    desc: 'The most popular choice for small businesses — combines liability protection with tax flexibility and minimal formality. Filed as a Certificate of Organization in PA.',
+    features: ['Personal asset protection', 'Pass-through taxation', 'Flexible management', 'Minimal formalities', 'Operating agreement recommended', 'Can elect S-Corp tax treatment']
+  },
+  s_corp: {
+    name: 'S Corporation',
+    desc: 'A corporation that elects pass-through taxation. Offers liability protection with potential payroll tax savings, but requires more formalities than an LLC.',
+    features: ['Personal asset protection', 'Pass-through taxation', 'Payroll tax savings', 'Must file Articles of Incorporation', 'Annual meetings required', 'Limited to 100 shareholders']
+  },
+  c_corp: {
+    name: 'C Corporation',
+    desc: 'The standard corporate structure — best for businesses seeking outside investment or planning to go public. Taxed at the corporate level.',
+    features: ['Strong liability protection', 'Unlimited shareholders', 'Attractive to investors', 'Stock options available', 'Double taxation', 'Formal governance required']
+  },
+  pro_llc: {
+    name: 'Professional LLC (PLLC)',
+    desc: 'An LLC specifically for licensed professionals (doctors, lawyers, accountants, etc.) in Pennsylvania. Provides liability protection while complying with professional regulations.',
+    features: ['Personal asset protection', 'Pass-through taxation', 'For licensed professionals', 'PA professional requirements', 'Flexible management', 'Certificate of Organization filed']
+  },
+  pro_corp: {
+    name: 'Professional Corporation (PC)',
+    desc: 'A corporation for licensed professionals with formal governance requirements. All shareholders must hold the required professional license.',
+    features: ['Liability protection', 'For licensed professionals', 'Formal structure', 'All owners must be licensed', 'Articles of Incorporation required', 'Annual meetings required']
+  },
+  nonprofit: {
+    name: 'Nonprofit Corporation',
+    desc: 'Organized for charitable, educational, religious, or public benefit purposes. Can apply for 501(c)(3) tax-exempt status with the IRS after PA incorporation.',
+    features: ['Tax-exempt potential', 'Charitable purpose', 'Articles of Incorporation filed', 'Board of directors required', 'No ownership / shareholders', 'Eligible for grants']
+  }
+};
+
+function recommend() {
+  const [owners, liability, tax, investment, licensed, structure, purpose] = answers;
+
+  // Nonprofit
+  if (purpose === 'nonprofit') return 'nonprofit';
+
+  // Professional entities
+  if (licensed === 'yes') {
+    if (structure === 'formal') return 'pro_corp';
+    return 'pro_llc';
+  }
+
+  // Seeking investment -> C-Corp
+  if (investment === 'yes') return 'c_corp';
+
+  // Sole owner, no liability concern
+  if (owners === 'one' && liability === 'minimal') return 'sole_prop';
+
+  // Multiple owners, no liability concern
+  if (owners !== 'one' && liability === 'minimal') return 'general_partnership';
+
+  // Many owners, wants investment maybe
+  if (owners === 'many' && investment === 'maybe') return 'c_corp';
+
+  // Wants LP structure (multiple owners, some passive)
+  if (owners !== 'one' && liability === 'nice' && structure === 'formal') return 'lp';
+
+  // Wants corporate taxation + formal structure
+  if (tax === 'corporate' && structure === 'formal') return 'c_corp';
+
+  // Wants formal structure with pass-through
+  if (structure === 'formal' && (tax === 'passthrough' || tax === 'unsure')) return 's_corp';
+
+  // Default for liability-conscious owners
+  return 'llc';
+}
+
+function showResult() {
+  const key = recommend();
+  const e = entities[key];
+  document.getElementById('resultName').textContent = e.name;
+  document.getElementById('resultDesc').textContent = e.desc;
+  const featEl = document.getElementById('resultFeatures');
+  featEl.innerHTML = e.features.map(f => `<div class="feat">${f}</div>`).join('');
+  document.getElementById('quiz-section').style.display = 'none';
+  document.getElementById('result-section').style.display = 'block';
+  document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+
+  // Pre-fill intake form
+  document.getElementById('entityType').value = e.name;
+}
+
+function retakeQuiz() {
+  answers.fill(null);
+  currentQ = 0;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  updateUI();
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ---- INTAKE FORM ----
+function showIntake() {
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('intake-section').style.display = 'block';
+  document.getElementById('intake-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function backToResult() {
+  document.getElementById('intake-section').style.display = 'none';
+  document.getElementById('result-section').style.display = 'block';
+  document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Registered agent toggle
+document.getElementById('firmAsAgent').addEventListener('change', function() {
+  document.getElementById('customAgentFields').style.display = this.checked ? 'none' : 'block';
+});
+
+// Add owner
+let ownerCount = 1;
+function addOwner() {
+  const i = ownerCount++;
+  const div = document.createElement('div');
+  div.className = 'owner-entry';
+  div.innerHTML = `
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="ownerName_${i}" placeholder="Full legal name">
+      </div>
+      <div class="form-group">
+        <label>Title / Role</label>
+        <input type="text" name="ownerTitle_${i}" placeholder="e.g., Member, VP">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" name="ownerAddress_${i}" placeholder="Street, City, State ZIP">
+      </div>
+      <div class="form-group">
+        <label>Ownership %</label>
+        <input type="text" name="ownerPercent_${i}" placeholder="e.g., 25%">
+      </div>
+    </div>`;
+  document.getElementById('ownersList').appendChild(div);
+}
+
+// Form validation & submission
+document.getElementById('intakeForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  this.querySelectorAll('[required]').forEach(input => {
+    if (!input.value.trim()) {
+      input.classList.add('invalid');
+      valid = false;
+    } else {
+      input.classList.remove('invalid');
+    }
+  });
+  const emailInput = this.querySelector('[type="email"]');
+  if (emailInput && emailInput.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
+    emailInput.classList.add('invalid');
+    valid = false;
+  }
+  if (!valid) {
+    this.querySelector('.invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // Gather form data
+  const fd = new FormData(this);
+  const data = {};
+  for (const [k, v] of fd.entries()) data[k] = v;
+  data.entityType = document.getElementById('entityType').value;
+  data.usesFirmAsAgent = document.getElementById('firmAsAgent').checked;
+  data.quizAnswers = [...answers];
+
+  console.log('--- INTAKE FORM SUBMISSION ---');
+  console.log(JSON.stringify(data, null, 2));
+
+  // Show confirmation
+  const rows = [
+    ['Entity Type', data.entityType],
+    ['Business Name', data.businessName],
+    ['Purpose', data.purpose],
+    ['Office Address', `${data.officeStreet}, ${data.officeCity}, ${data.officeState} ${data.officeZip}`],
+    ['Registered Agent', data.usesFirmAsAgent ? 'Sterling & Associates (firm)' : `${data.agentName} — ${data.agentAddress}`],
+    ['Primary Owner', data.ownerName_0 + (data.ownerTitle_0 ? ` (${data.ownerTitle_0})` : '')],
+    ['Contact', `${data.contactName} | ${data.contactEmail} | ${data.contactPhone}`],
+  ];
+  if (data.notes) rows.push(['Notes', data.notes]);
+
+  document.getElementById('summaryBody').innerHTML = rows.map(([l, v]) =>
+    `<tr><td class="label">${l}</td><td>${v}</td></tr>`
+  ).join('');
+
+  document.getElementById('intake-section').style.display = 'none';
+  document.getElementById('confirm-section').style.display = 'block';
+  document.getElementById('confirm-section').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Remove invalid class on input
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  el.addEventListener('input', () => el.classList.remove('invalid'));
+});
+</script>
+
+</body>
+</html>
